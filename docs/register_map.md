@@ -1,18 +1,23 @@
 # Register Map
 
-Word-addressed (`PADDR[3:2]` selects the register; `PADDR[1:0]` ignored).
-All registers are 32 bits; only the low bits listed are meaningful.
+![apb-uart block diagram](diagrams/block_diagram.png)
+
+(source: [`diagrams/block_diagram.drawio`](diagrams/block_diagram.drawio))
+
+Word-addressed — `PADDR[3:2]` picks the register, `PADDR[1:0]` is
+ignored. Everything's 32 bits wide but most of that is unused, only
+the bits listed below actually mean anything.
 
 | Offset | Name    | Access | Bits    | Description |
 |--------|---------|--------|---------|-------------|
 | 0x0    | STATUS  | RO     | [0]     | `tx_busy` — 1 while a byte is being shifted out |
-|        |         |        | [1]     | `rx_valid` — 1 when a received byte is waiting in RXDATA |
+|        |         |        | [1]     | `rx_valid` — 1 when a received byte is sitting in RXDATA |
 |        |         |        | [2]     | `framing_err` — set (sticky, alongside the byte in RXDATA) if the last frame's stop bit wasn't 1 |
-| 0x4    | TXDATA  | WO     | [7:0]   | Write a byte here to send it. Ignored while `tx_busy` — check STATUS first. |
-| 0x8    | RXDATA  | RO     | [7:0]   | Last received byte. Reading this clears `rx_valid`. |
-| 0xC    | BAUDDIV | RW     | [15:0]  | Baud divisor: `div = clk_freq / (baud_rate * 16)`. Reset value is 1 — software must configure this before use. |
+| 0x4    | TXDATA  | WO     | [7:0]   | Write a byte here to send it. Check STATUS first — it's ignored while `tx_busy` is set. |
+| 0x8    | RXDATA  | RO     | [7:0]   | Last received byte. Reading it clears `rx_valid`. |
+| 0xC    | BAUDDIV | RW     | [15:0]  | `div = clk_freq / (baud_rate * 16)`. Resets to 1, so you need to set this before doing anything else. |
 
-## Typical software sequence
+## How I'd actually use it from software
 
 ```
 BAUDDIV = clk_freq / (baud_rate * 16)   // once, at init
@@ -28,10 +33,15 @@ if (STATUS.rx_valid) {
 }
 ```
 
-## Notes
+## Things to know before you use this
 
-- `tx_busy` gating on TXDATA writes is left to software (matches many
-  small real UART peripherals) — writing while busy is not blocked in
-  hardware and will corrupt the in-flight frame.
-- No interrupt output; this is a polled peripheral. An IRQ line
-  (e.g. `irq = rx_valid`) would be a natural extension.
+- Nothing stops you from writing TXDATA while `tx_busy` is set — it'll
+  just corrupt whatever frame is currently going out. Same story with
+  BAUDDIV: it feeds straight into `baud_gen`, so changing it mid-frame
+  changes the bit timing mid-frame. Both are on the software side to
+  get right; I found this out the hard way while writing the
+  [verification environment](https://github.com/smitarekar/apb-uart-verification) —
+  see that repo's `docs/verification_plan.md` for the actual story.
+- There's no interrupt line, it's purely polled. Wiring `irq = rx_valid`
+  out would be the obvious next step if this needed to sit behind
+  something less willing to busy-wait.
