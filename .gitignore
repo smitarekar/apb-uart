@@ -5,3 +5,7 @@ sim/*.vvp
 sim/*.vcd
 __pycache__/
 .DS_Store
+
+# documentation-pass scaffolding, not deliverables
+.design-brief.md
+.sections/
