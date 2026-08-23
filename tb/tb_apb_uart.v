@@ -55,7 +55,7 @@ module tb_apb_uart;
         end
     endtask
 
-    task check(input [31:0] actual, input [31:0] expected, input [127:0] name);
+    task check(input [31:0] actual, input [31:0] expected, input [255:0] name);
         begin
             checks = checks + 1;
             if (actual !== expected) begin

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 620" width="1560" height="620">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L8,3 z" fill="#333333"/></marker></defs>
+<rect x="0" y="0" width="1560" height="620" fill="#ffffff"/>
+<text x="20" y="34" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="bold" fill="#1a1a1a">apb-uart: block diagram</text>
+<text x="20" y="54" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#666666">APB register access on the left, serial bit I/O on the right</text>
+<rect x="20" y="90" width="200" height="420" fill="#f5f5f5" fill-opacity="0.5" stroke="#666666" stroke-width="1.25" stroke-dasharray="4,3"/>
+<text x="30" y="108" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#666666">APB SLAVE INTERFACE</text>
+<text x="40" y="130" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#333" text-anchor="start">PSEL</text>
+<text x="40" y="160" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#333" text-anchor="start">PENABLE</text>
+<text x="40" y="190" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#333" text-anchor="start">PWRITE</text>
+<text x="40" y="220" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#333" text-anchor="start">PADDR[3:2]</text>
+<text x="40" y="250" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#333" text-anchor="start">PWDATA[31:0]</text>
+<text x="40" y="460" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#333" text-anchor="start">PRDATA[31:0]</text>
+<rect x="260" y="110" width="220" height="90" rx="8" ry="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.5"/>
+<text x="370.0" y="145.33333333333334" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1a1a1a" text-anchor="middle">apb_uart_top</text>
+<text x="370.0" y="158.33333333333334" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1a1a1a" text-anchor="middle">address decode +</text>
+<text x="370.0" y="171.33333333333334" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1a1a1a" text-anchor="middle">one-cycle tx_start pulse</text>
+<rect x="260" y="230" width="220" height="240" rx="8" ry="8" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+<text x="370.0" y="325.6666666666667" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#1a1a1a" text-anchor="middle">registers</text>
+<text x="370.0" y="339.6666666666667" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#1a1a1a" text-anchor="middle">STATUS (RO)</text>
+<text x="370.0" y="353.6666666666667" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#1a1a1a" text-anchor="middle">TXDATA (WO)</text>
+<text x="370.0" y="367.6666666666667" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#1a1a1a" text-anchor="middle">RXDATA (RO)</text>
+<text x="370.0" y="381.6666666666667" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#1a1a1a" text-anchor="middle">BAUDDIV (RW)</text>
+<rect x="560" y="110" width="190" height="80" rx="8" ry="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/>
+<text x="655.0" y="146.83333333333334" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="bold" fill="#1a1a1a" text-anchor="middle">baud_gen</text>
+<text x="655.0" y="159.83333333333334" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="bold" fill="#1a1a1a" text-anchor="middle">cnt == div-1 -&gt; tick16</text>
+<rect x="560" y="260" width="190" height="90" rx="8" ry="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/>
+<text x="655.0" y="296.0" font-family="Helvetica,Arial,sans-serif" font-size="9" font-weight="bold" fill="#1a1a1a" text-anchor="middle">uart_tx</text>
+<text x="655.0" y="308.0" font-family="Helvetica,Arial,sans-serif" font-size="9" font-weight="bold" fill="#1a1a1a" text-anchor="middle">start / 8 data (lsb first) / stop</text>
+<text x="655.0" y="320.0" font-family="Helvetica,Arial,sans-serif" font-size="9" font-weight="bold" fill="#1a1a1a" text-anchor="middle">advances 1 bit / 16 ticks</text>
+<rect x="560" y="400" width="190" height="110" rx="8" ry="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/>
+<text x="655.0" y="446.0" font-family="Helvetica,Arial,sans-serif" font-size="9" font-weight="bold" fill="#1a1a1a" text-anchor="middle">uart_rx</text>
+<text x="655.0" y="458.0" font-family="Helvetica,Arial,sans-serif" font-size="9" font-weight="bold" fill="#1a1a1a" text-anchor="middle">glitch-checked start detect,</text>
+<text x="655.0" y="470.0" font-family="Helvetica,Arial,sans-serif" font-size="9" font-weight="bold" fill="#1a1a1a" text-anchor="middle">mid-bit sample, 8 data / stop</text>
+<rect x="860" y="285" width="110" height="40" rx="8" ry="8" fill="#ffffff" stroke="#d0d0d0" stroke-width="1.5"/>
+<text x="915.0" y="309.0" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#1a1a1a" text-anchor="middle">tx pin</text>
+<rect x="860" y="435" width="110" height="40" rx="8" ry="8" fill="#ffffff" stroke="#d0d0d0" stroke-width="1.5"/>
+<text x="915.0" y="459.0" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#1a1a1a" text-anchor="middle">rx pin</text>
+<path d="M 220 130 L 260 155.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 220 160 L 260 155.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 220 190 L 260 155.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 220 220 L 260 155.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 220 250 L 240 250 L 240 340.0 L 260 350.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="202.0" y="281.1803398874989" width="76" height="14" fill="#ffffff" fill-opacity="0.85"/>
+<text x="240.0" y="291.1803398874989" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#333333" text-anchor="middle">write path</text>
+<path d="M 480 350.0 L 500 340.0 L 500 460 L 220 460" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="351.1803398874989" y="445.0" width="160" height="14" fill="#ffffff" fill-opacity="0.85"/>
+<text x="431.1803398874989" y="455.0" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#333333" text-anchor="middle">read path (PRDATA mux)</text>
+<path d="M 370.0 350.0 L 560 150.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="385.5" y="275.0" width="83" height="14" fill="#ffffff" fill-opacity="0.85"/>
+<text x="427.0" y="285.0" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#333333" text-anchor="middle">BAUDDIV.div</text>
+<path d="M 655.0 190 L 655.0 260" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="631.0" y="210.0" width="48" height="14" fill="#ffffff" fill-opacity="0.85"/>
+<text x="655.0" y="220.0" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#333333" text-anchor="middle">tick16</text>
+<path d="M 655.0 190 L 655 210 L 790 210 L 790 400 L 655.0 400" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="751.0" y="385.0" width="48" height="14" fill="#ffffff" fill-opacity="0.85"/>
+<text x="775.0" y="395.0" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#333333" text-anchor="middle">tick16</text>
+<path d="M 480 155.0 L 500 150 L 500 300 L 560 305.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="462.9960728729866" y="287.12467273941553" width="125" height="14" fill="#ffffff" fill-opacity="0.85"/>
+<text x="525.4960728729866" y="297.12467273941553" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#333333" text-anchor="middle">tx_start / TXDATA</text>
+<path d="M 750 305.0 L 860 305.0" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="795.0" y="290.0" width="20" height="14" fill="#ffffff" fill-opacity="0.85"/>
+<text x="805.0" y="300.0" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#333333" text-anchor="middle">tx</text>
+<path d="M 860 455.0 L 750 455.0" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="795.0" y="440.0" width="20" height="14" fill="#ffffff" fill-opacity="0.85"/>
+<text x="805.0" y="450.0" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#333333" text-anchor="middle">rx</text>
+<rect x="20" y="545" width="14" height="14" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.25"/>
+<text x="42" y="556" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#333333">APB decode / control</text>
+<rect x="20" y="563" width="14" height="14" fill="#d5e8d4" stroke="#82b366" stroke-width="1.25"/>
+<text x="42" y="574" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#333333">Memory-mapped registers</text>
+<rect x="20" y="581" width="14" height="14" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.25"/>
+<text x="42" y="592" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#333333">Serial datapath -- baud generator, TX, RX</text>
+<rect x="20" y="599" width="14" height="14" fill="#ffffff" stroke="#d0d0d0" stroke-width="1.25"/>
+<text x="42" y="610" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#333333">Physical pins</text>
+</svg>
